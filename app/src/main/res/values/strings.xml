@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">PrintXpress</string>
+    <string name="welcome_message">Welcome to PrintXpress</string>
+    <string name="search_products">Search products</string>
+    <string name="quick_orders">My Orders</string>
+    <string name="quick_guidelines">Guidelines</string>
+    <string name="quick_support">Support</string>
+</resources>
