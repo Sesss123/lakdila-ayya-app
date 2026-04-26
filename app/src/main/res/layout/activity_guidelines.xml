@@ -1,0 +1,9 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Print Guidelines\n\n• Accepted file formats: PDF, PNG, JPG\n• Use CMYK color mode\n• 3mm bleed margin\n• 300 DPI resolution\n• Keep safe text margin"/>
+</ScrollView>

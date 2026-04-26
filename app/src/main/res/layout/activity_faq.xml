@@ -1,0 +1,9 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="FAQ\n\n1. How long does printing take?\nUsually 1-3 working days based on item.\n\n2. Can I cancel an order?\nYes, while status is Pending or Processing.\n\n3. What file formats are accepted?\nPDF, PNG, JPG.\n\n4. Can I get home delivery?\nYes, delivery option is available."/>
+</ScrollView>
