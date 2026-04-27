@@ -11,6 +11,8 @@ import com.example.printxpress.fragments.OffersFragment
 import com.example.printxpress.fragments.OrdersFragment
 import com.example.printxpress.fragments.ProfileFragment
 
+import android.content.Intent
+
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
@@ -18,6 +20,10 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        binding.btnCart.setOnClickListener {
+            startActivity(Intent(this, CartActivity::class.java))
+        }
 
         replaceFragment(HomeFragment())
 

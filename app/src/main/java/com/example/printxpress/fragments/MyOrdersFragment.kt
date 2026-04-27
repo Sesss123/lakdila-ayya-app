@@ -31,12 +31,27 @@ class MyOrdersFragment : Fragment() {
         val repo = OrderRepository(AppDatabase.getInstance(requireContext()).orderDao())
 
         binding.rvMyOrders.layoutManager = LinearLayoutManager(requireContext())
+        
+        binding.btnExplore.setOnClickListener {
+            // Navigate to Categories or Home
+            parentFragmentManager.beginTransaction()
+                .replace(com.example.printxpress.R.id.fragmentContainer, CategoriesFragment())
+                .commit()
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             val orders = repo.getOrdersByUser(userId)
-            binding.rvMyOrders.adapter = OrderAdapter(orders) { order ->
-                startActivity(Intent(requireContext(), OrderDetailsActivity::class.java).apply {
-                    putExtra("order_id", order.id)
-                })
+            if (orders.isEmpty()) {
+                binding.rvMyOrders.visibility = View.GONE
+                binding.llEmptyState.visibility = View.VISIBLE
+            } else {
+                binding.rvMyOrders.visibility = View.VISIBLE
+                binding.llEmptyState.visibility = View.GONE
+                binding.rvMyOrders.adapter = OrderAdapter(orders) { order ->
+                    startActivity(Intent(requireContext(), OrderDetailsActivity::class.java).apply {
+                        putExtra("order_id", order.id)
+                    })
+                }
             }
         }
     }

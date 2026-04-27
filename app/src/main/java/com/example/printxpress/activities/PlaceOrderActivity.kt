@@ -71,10 +71,14 @@ class PlaceOrderActivity : AppCompatActivity() {
                 val address = binding.etDeliveryAddress.text.toString().trim()
                 val preferredDate = binding.etPreferredDate.text.toString().trim()
 
+                val fileName = selectedArtworkUri?.lastPathSegment?.lowercase().orEmpty()
+                val isValidFile = fileName.endsWith(".pdf") || fileName.endsWith(".jpg") || fileName.endsWith(".jpeg") || fileName.endsWith(".png")
+
                 when {
                     qty <= 0 -> toast("Quantity must be greater than 0")
                     size.isEmpty() -> toast("Size must be selected")
                     material.isEmpty() -> toast("Material must be selected")
+                    selectedArtworkUri != null && !isValidFile -> toast("Please select a PDF, JPG, or PNG file")
                     selectedArtworkUri == null && instructions.isEmpty() -> toast("Provide artwork upload or custom instruction")
                     isDelivery && address.isEmpty() -> toast("Delivery address required")
                     preferredDate.isEmpty() -> toast("Preferred date cannot be empty")

@@ -11,6 +11,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PrintXpress">
         <activity android:name=".activities.SupportActivity" />
+        <activity android:name=".activities.NotificationsActivity" />
+        <activity android:name=".activities.CartActivity" />
         <activity android:name=".activities.FAQActivity" />
         <activity android:name=".activities.GuidelinesActivity" />
         <activity android:name=".activities.OrderDetailsActivity" />

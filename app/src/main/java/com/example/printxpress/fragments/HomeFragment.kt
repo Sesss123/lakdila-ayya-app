@@ -38,13 +38,13 @@ class HomeFragment : Fragment() {
             binding.rvPopular.adapter = ProductAdapter(products)
         }
 
-        binding.btnOrders.setOnClickListener {
+        binding.btnOrdersCard.setOnClickListener {
             val nav = requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav)
             nav.selectedItemId = R.id.nav_orders
         }
 
-        binding.btnGuidelines.setOnClickListener { startActivity(Intent(requireContext(), GuidelinesActivity::class.java)) }
-        binding.btnSupport.setOnClickListener { startActivity(Intent(requireContext(), SupportActivity::class.java)) }
+        binding.btnGuidelinesCard.setOnClickListener { startActivity(Intent(requireContext(), GuidelinesActivity::class.java)) }
+        binding.btnSupportCard.setOnClickListener { startActivity(Intent(requireContext(), SupportActivity::class.java)) }
     }
 
     override fun onDestroyView() {
