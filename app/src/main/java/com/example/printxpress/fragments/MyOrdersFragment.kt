@@ -16,6 +16,8 @@ import com.example.printxpress.repositories.OrderRepository
 import com.example.printxpress.utils.SessionManager
 import kotlinx.coroutines.launch
 
+import com.google.android.material.bottomnavigation.BottomNavigationView
+
 class MyOrdersFragment : Fragment() {
     private var _binding: FragmentMyOrdersBinding? = null
     private val binding get() = _binding!!
@@ -33,10 +35,9 @@ class MyOrdersFragment : Fragment() {
         binding.rvMyOrders.layoutManager = LinearLayoutManager(requireContext())
         
         binding.btnExplore.setOnClickListener {
-            // Navigate to Categories or Home
-            parentFragmentManager.beginTransaction()
-                .replace(com.example.printxpress.R.id.fragmentContainer, CategoriesFragment())
-                .commit()
+            // Correct way to navigate to Categories tab
+            val nav = requireActivity().findViewById<BottomNavigationView>(R.id.bottomNav)
+            nav.selectedItemId = R.id.nav_categories
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
